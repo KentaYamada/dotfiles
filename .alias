@@ -29,13 +29,14 @@ linux*)
 esac
 
 # git operations
-alias g='git'
-alias ga='git add'
+# Add all unstaged files.
 alias gaa='git add .'
-alias gap='git add -p'
-alias gl='git log --graph --decorate --oneline'
+# Delete all local branches except master or main branch.
+alias gbclean='git branch --format="%(refname:short)" | rg -v "^(master|main)$" | xargs git branch -D'
+# Display file changes
 alias gst='git status --short --branch'
-alias greflesh='git fetch origin && git remote prune origin && git remote prune origin'
+# Display history in a graph format
+alias gl='git log --graph --decorate --oneline'
 
 alias dot="vim ~/dotfiles"
 
